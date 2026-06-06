@@ -41,3 +41,26 @@ let timerControlReset = document.querySelector(".timerControl .reset");
 // console.log(convertSecondsToMinutesAndSeconds(3600));
 
 // console.log(new Date ().getHours(100000000));
+
+
+timerControlStart.addEventListener("click", () => {
+    console.log(timerCount.value);
+
+    let counterValue = timerCount.value;
+
+    timerDisplay.innerHTML = counterValue;
+
+    let myCounterInterval = setInterval(() => {
+        counterValue--;
+
+        if (counterValue === 0) {
+            clearInterval(myCounterInterval);
+        }
+
+        timerDisplay.innerHTML = counterValue;
+    }, 1000);    
+});
+
+timerControlReset.addEventListener("click", () => {
+    timerDisplay.innerHTML = "00:00";
+});
